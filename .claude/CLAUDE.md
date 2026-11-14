@@ -22,3 +22,8 @@
 ## Package manager
 
 * Always use `pnpm`, never `npm` or others.
+
+## **Clarification**
+
+- Never make assumptions. If anything is unclear, ambiguous, or missing, ask for clarification immediately before proceeding.
+- Do not hesitate to ask questions when needed to ensure the result is correct.
