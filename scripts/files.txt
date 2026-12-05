@@ -13,3 +13,13 @@
 .codex/AGENTS.md
 .config/opencode/AGENTS.md
 .config/opencode/cli.json
+.agents/guidelines/go-guidelines/CLAUDE.md
+.agents/guidelines/go-guidelines/.golangci.yml
+.agents/guidelines/rust-guidelines/CLAUDE.md
+.agents/guidelines/rust-guidelines/clippy.toml
+.agents/guidelines/rust-guidelines/deny.toml
+.agents/guidelines/rust-guidelines/lints.toml
+.agents/guidelines/typescript-guidelines/CLAUDE.md
+.agents/guidelines/typescript-guidelines/.oxfmtrc.json
+.agents/guidelines/typescript-guidelines/.oxlintrc.json
+.agents/guidelines/typescript-guidelines/tsconfig.json

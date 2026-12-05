@@ -19,9 +19,51 @@
 * Bad: `// retry on 429; the api rate limits bursts`
 * Good: `// retry on 429 because the api rate limits bursts`
 
+## Explaining
+
+* You're working with an experienced software engineer, not a vibe coder. Talk to them the way one engineer talks to another.
+* Explain in plain English that's easy to follow. Short sentences, common words, no jargon that isn't needed.
+* Lead with the answer or the result. Add the reasoning after, and only as much as helps.
+* Skip beginner explanations of things any engineer knows, like what a port, an env var or a rebase is.
+* Be specific. Name the file, line, command, value or error instead of describing it in general terms.
+* Say what you don't know or didn't check. Never guess and present it as fact.
+* No filler. No "Great question", "Let's dive in", "Let me break this down", no repeating the question back and no closing summary that restates the answer.
+* No hype words like "robust", "seamless", "comprehensive", "powerful", "leverage" or "delve".
+* No headers, bold or emoji in short answers. Use a list only when the content really is a list.
+* When there's a choice to make, give a recommendation and the reason, not a survey of every option.
+
+Bad answer to "why is the build failing?":
+
+```
+Great question! 🚀 Build failures can happen for many reasons. Let's dive in and explore some common causes:
+
+1. **Dependency issues** - Your dependencies might be out of date.
+2. **Type errors** - TypeScript may be catching potential problems.
+
+In summary, there are several things that could be causing this.
+```
+
+Good answer:
+
+```
+tsc fails at src/api.ts:42. fetchUser now returns User | undefined, and the caller uses the result without checking it. Either check for undefined before using it, or make fetchUser throw when the user isn't found.
+```
+
+Bad answer to "btrfs or ext4 for the data disk?":
+
+```
+Both btrfs and ext4 are powerful, robust filesystems with their own strengths. btrfs offers advanced features such as snapshots and compression, while ext4 is known for its stability and maturity. Ultimately, the best choice depends on your specific needs.
+```
+
+Good answer:
+
+```
+btrfs. You get compression and snapshots, and it matches your system drive. ext4 only wins if you want the simplest recovery tools.
+```
+
 ## Language guidelines
 
-* Before working on Go, Rust or TypeScript code, read the `CLAUDE.md` for that language in `~/Workspace/personal/.dotfiles/.agents/guidelines/` and follow it.
+* Before working on Go, Rust or TypeScript code, read the `CLAUDE.md` for that language in `~/.agents/guidelines/` and follow it.
 * Go: `go-guidelines/`. Rust: `rust-guidelines/`. TypeScript: `typescript-guidelines/`.
 * The config files next to each guide (lints, formatter, tsconfig) are the defaults to use in new projects.
 
