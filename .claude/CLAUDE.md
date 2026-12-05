@@ -19,6 +19,12 @@
 * Bad: `// retry on 429; the api rate limits bursts`
 * Good: `// retry on 429 because the api rate limits bursts`
 
+## Language guidelines
+
+* Before working on Go, Rust or TypeScript code, read the `CLAUDE.md` for that language in `~/Workspace/personal/.dotfiles/.agents/guidelines/` and follow it.
+* Go: `go-guidelines/`. Rust: `rust-guidelines/`. TypeScript: `typescript-guidelines/`.
+* The config files next to each guide (lints, formatter, tsconfig) are the defaults to use in new projects.
+
 ## Package manager
 
 * Always use `pnpm`, never `npm` or others.
