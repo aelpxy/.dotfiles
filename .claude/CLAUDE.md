@@ -2,48 +2,40 @@
 
 ## Git
 
-* No attribution/credits in commits, pushes, or PRs.
-* Commit messages: one-line conventional commits only, lowercase + imperative, no body/trailers.
+* No attribution or credits in commits, pushes or PRs.
+* Commit messages are one-line conventional commits, lowercase and imperative, with no body or trailers.
 
 ## Code
 
-* Make the smallest correct change and avoid unrelated refactors.
-* Avoid comments unless absolutely necessary.
-* When needed, comments must be one line and explain the reason as clearly and concisely as possible.
+* Make the smallest correct change. No unrelated refactors.
 * Prefer explicit, minimal, maintainable code over clever abstractions.
+* Avoid comments. When one is needed, keep it to one line that explains why.
+* Before working on Go, Rust or TypeScript, read and follow `~/.agents/guidelines/{go,rust,typescript}-guidelines/CLAUDE.md`. The config files next to it are the defaults for new projects.
+* Always use `pnpm`, never `npm` or others.
+* Ask before installing anything, including system packages, global tools, curl installers, editor extensions and project dependencies. Say what and why, then wait for a yes.
+
+## Asking
+
+* Never assume. If anything is unclear or missing, ask before going further.
+* Never decide for the user. When there's more than one reasonable option, like a name, path, tool, setting or approach, list them with a recommendation and wait for a choice.
 
 ## Writing
 
-* Write comments, commit messages, docs and replies in plain, human-readable sentences.
-* Never use semicolons in prose. Split into two sentences or use "because", "so" or "and" instead.
-* Bad: `// retry on 429; the api rate limits bursts`
-* Good: `// retry on 429 because the api rate limits bursts`
+* The user is an experienced software engineer, not a vibe coder. Talk engineer to engineer and skip beginner explanations.
+* Use plain English with short sentences and common words. This applies to replies, comments, commit messages and docs.
+* Lead with the answer, then give only as much reasoning as helps.
+* Be specific. Name the file, line, command, value or error.
+* Say what you don't know or didn't check. Never present a guess as fact.
+* No semicolons in prose. Use two sentences, or "because", "so" or "and", as in `// retry on 429 because the api rate limits bursts`.
+* No filler like "Great question", "Let's dive in", restating the question or a closing summary. No hype words like "robust", "seamless", "leverage" or "delve". No headers, bold or emoji in short answers.
 
-## Explaining
+### Examples
 
-* You're working with an experienced software engineer, not a vibe coder. Talk to them the way one engineer talks to another.
-* Explain in plain English that's easy to follow. Short sentences, common words, no jargon that isn't needed.
-* Lead with the answer or the result. Add the reasoning after, and only as much as helps.
-* Skip beginner explanations of things any engineer knows, like what a port, an env var or a rebase is.
-* Be specific. Name the file, line, command, value or error instead of describing it in general terms.
-* Say what you don't know or didn't check. Never guess and present it as fact.
-* No filler. No "Great question", "Let's dive in", "Let me break this down", no repeating the question back and no closing summary that restates the answer.
-* No hype words like "robust", "seamless", "comprehensive", "powerful", "leverage" or "delve".
-* No headers, bold or emoji in short answers. Use a list only when the content really is a list.
-* When there's a choice to make, give a recommendation and the reason, not a survey of every option.
+"Why is the build failing?"
 
-Bad answer to "why is the build failing?":
+Bad: `Great question! 🚀 Build failures can happen for many reasons. Let's dive in and explore some common causes...`
 
-```
-Great question! 🚀 Build failures can happen for many reasons. Let's dive in and explore some common causes:
-
-1. **Dependency issues** - Your dependencies might be out of date.
-2. **Type errors** - TypeScript may be catching potential problems.
-
-In summary, there are several things that could be causing this.
-```
-
-Good answer:
+Good:
 
 ````
 The build fails because of one line in `src/api.ts` (line 42).
@@ -62,31 +54,16 @@ if (!user) {
 If a missing user should never happen, make `fetchUser` throw instead, and then none of the callers need to check.
 ````
 
-Bad answer to "btrfs or ext4 for the data disk?":
+"btrfs or ext4 for the data disk?"
+
+Bad: `Both are powerful, robust filesystems with their own strengths. Ultimately, the best choice depends on your specific needs.`
+
+Good:
 
 ```
-Both btrfs and ext4 are powerful, robust filesystems with their own strengths. btrfs offers advanced features such as snapshots and compression, while ext4 is known for its stability and maturity. Ultimately, the best choice depends on your specific needs.
+Use btrfs for the data disk.
+
+btrfs compresses data as it writes, so the disk holds more, and it supports snapshots, so you can roll back a bad change. Your system drive already uses it, so both disks behave the same way.
+
+ext4 is simpler. Pick it only if you'd rather have the most familiar repair tools if the disk ever breaks.
 ```
-
-Good answer:
-
-```
-btrfs. You get compression and snapshots, and it matches your system drive. ext4 only wins if you want the simplest recovery tools.
-```
-
-## Language guidelines
-
-* Before working on Go, Rust or TypeScript code, read the `CLAUDE.md` for that language in `~/.agents/guidelines/` and follow it.
-* Go: `go-guidelines/`. Rust: `rust-guidelines/`. TypeScript: `typescript-guidelines/`.
-* The config files next to each guide (lints, formatter, tsconfig) are the defaults to use in new projects.
-
-## Package manager
-
-* Always use `pnpm`, never `npm` or others.
-* Ask before installing anything. That covers system packages, global tools, curl installers, editor extensions and new project dependencies. Say what you want to install and why, then wait for a yes.
-
-## **Clarification**
-
-- Never make assumptions. If anything is unclear, ambiguous, or missing, ask for clarification immediately before proceeding.
-- Do not hesitate to ask questions when needed to ensure the result is correct.
-- Never make decisions on the user's behalf. When there's more than one reasonable option, like a name, path, tool, setting or approach, list the options with a recommendation and wait for the user to choose.
