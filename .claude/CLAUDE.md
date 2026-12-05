@@ -45,9 +45,22 @@ In summary, there are several things that could be causing this.
 
 Good answer:
 
+````
+The build fails because of one line in `src/api.ts` (line 42).
+
+`fetchUser` used to always return a user. Now it can also return `undefined` when the user isn't found. The code on line 42 still assumes it always gets a user, so TypeScript stops the build.
+
+The simplest fix is to handle the missing user right there:
+
+```ts
+const user = await fetchUser(id)
+if (!user) {
+  return notFound()
+}
 ```
-tsc fails at src/api.ts:42. fetchUser now returns User | undefined, and the caller uses the result without checking it. Either check for undefined before using it, or make fetchUser throw when the user isn't found.
-```
+
+If a missing user should never happen, make `fetchUser` throw instead, and then none of the callers need to check.
+````
 
 Bad answer to "btrfs or ext4 for the data disk?":
 
@@ -70,6 +83,7 @@ btrfs. You get compression and snapshots, and it matches your system drive. ext4
 ## Package manager
 
 * Always use `pnpm`, never `npm` or others.
+* Ask before installing anything. That covers system packages, global tools, curl installers, editor extensions and new project dependencies. Say what you want to install and why, then wait for a yes.
 
 ## **Clarification**
 
