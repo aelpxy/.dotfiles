@@ -127,7 +127,7 @@ fi
 echo "==> pnpm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
-pnpm self-update --yes
+pnpm self-update
 
 echo "==> ai tools"
 export PATH="$HOME/.local/bin:$PATH"
