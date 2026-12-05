@@ -17,7 +17,7 @@ DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
 PACKAGES=(
   gcc make git gh openssh-clients gnupg2 lsof
   fish zoxide lsd fzf ripgrep fd-find bat
-  golang pnpm rustup
+  golang rustup
   btop fastfetch jq wget2-wget zip unzip
 )
 
@@ -147,7 +147,11 @@ fi
 echo "==> pnpm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
-pnpm self-update
+if [ ! -x "$PNPM_HOME/bin/pnpm" ]; then
+  curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -
+else
+  pnpm self-update
+fi
 
 echo "==> ai tools"
 export PATH="$HOME/.local/bin:$PATH"

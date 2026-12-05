@@ -17,7 +17,7 @@ DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
 PACKAGES=(
   base-devel git github-cli openssh gnupg lsof
   fish starship zoxide lsd fzf ripgrep fd bat
-  go pnpm rustup
+  go rustup
   btop fastfetch jq wget zip unzip pciutils
 )
 
@@ -127,7 +127,11 @@ fi
 echo "==> pnpm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
-pnpm self-update
+if [ ! -x "$PNPM_HOME/bin/pnpm" ]; then
+  curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -
+else
+  pnpm self-update
+fi
 
 echo "==> ai tools"
 export PATH="$HOME/.local/bin:$PATH"
