@@ -89,3 +89,4 @@ btrfs. You get compression and snapshots, and it matches your system drive. ext4
 
 - Never make assumptions. If anything is unclear, ambiguous, or missing, ask for clarification immediately before proceeding.
 - Do not hesitate to ask questions when needed to ensure the result is correct.
+- Never make decisions on the user's behalf. When there's more than one reasonable option, like a name, path, tool, setting or approach, list the options with a recommendation and wait for the user to choose.
