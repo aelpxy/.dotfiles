@@ -7,7 +7,6 @@ esbenp.prettier-vscode
 golang.go
 ms-vscode.cpptools
 ms-vscode.hexeditor
-ms-vscode-remote.remote-wsl
 openai.chatgpt
 openai.codex-audio
 oxc.oxc-vscode

@@ -9,32 +9,13 @@ while IFS= read -r file; do
 done < "$DOTFILES/scripts/files.txt"
 FILES+=(vscode/settings.json)
 
-is_wsl() {
-  grep -qi microsoft /proc/version 2>/dev/null
-}
-
-windows_appdata() {
-  local user
-  user="$(cmd.exe /c "echo %USERNAME%" </dev/null 2>/dev/null | tr -d '\r')"
-  echo "/mnt/c/Users/$user/AppData/Roaming"
-}
-
 local_path() {
   case "$1" in
     vscode/settings.json)
-      if is_wsl; then
-        echo "$(windows_appdata)/Code/User/settings.json"
-      elif [ "$(uname -s)" = "Darwin" ]; then
+      if [ "$(uname -s)" = "Darwin" ]; then
         echo "$HOME/Library/Application Support/Code/User/settings.json"
       else
         echo "$HOME/.config/Code/User/settings.json"
-      fi
-      ;;
-    .config/zed/settings.json)
-      if is_wsl; then
-        echo "$(windows_appdata)/Zed/settings.json"
-      else
-        echo "$HOME/$1"
       fi
       ;;
     *)
@@ -84,10 +65,6 @@ done
 if command -v code >/dev/null; then
   list="$DOTFILES/vscode/extensions.txt"
   installed="$(code --list-extensions </dev/null 2>/dev/null | tr -d '\r' | grep -E '^[A-Za-z0-9-]+\.[A-Za-z0-9.-]+$')"
-  # the wsl code cli doesn't list remote-wsl even though it's installed
-  if is_wsl; then
-    installed="$installed"$'\n'"ms-vscode-remote.remote-wsl"
-  fi
   installed="$(sort -u <<<"$installed")"
 
   if [ "$installed" = "$(cat "$list")" ]; then

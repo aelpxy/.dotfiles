@@ -2,18 +2,7 @@
 
 A collection of my config files.
 
-## Setup (Arch Linux)
-
-```sh
-sudo pacman -S --needed git
-git clone https://github.com/aelpxy/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-./scripts/arch_setup.sh
-```
-
-Installs packages, AUR helper, dev tools and GUI apps (on desktop systems), then copies the configs into place. Existing files that differ are saved as `<name>.bak`.
-
-## Setup (Fedora)
+## Setup
 
 ```sh
 sudo dnf install -y git
@@ -22,7 +11,7 @@ cd ~/.dotfiles
 ./scripts/fedora_setup.sh
 ```
 
-Same as the Arch setup, using dnf, vendor repos and Flathub instead of pacman and the AUR.
+Installs packages from dnf, vendor repos and Flathub, dev tools and GUI apps (on desktop systems), then copies the configs into place. Existing files that differ are saved as `<name>.bak`.
 
 ## Sync
 

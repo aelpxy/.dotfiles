@@ -30,12 +30,8 @@ while IFS= read -r file; do
   FILES+=("$file")
 done < "$DOTFILES/scripts/files.txt"
 
-is_wsl() {
-  grep -qi microsoft /proc/version
-}
-
 has_gui() {
-  ! is_wsl && [ "$(systemctl get-default)" = graphical.target ]
+  [ "$(systemctl get-default)" = graphical.target ]
 }
 
 copy() {
