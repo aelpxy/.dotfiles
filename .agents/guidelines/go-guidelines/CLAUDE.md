@@ -63,7 +63,7 @@ Follow Effective Go, Go Code Review Comments, and the Google Go Style Guide; rul
 
 ## API design
 
-- Keep parameter lists short; group related parameters into a struct when there are more than four.
+- At most 4 params; group related ones in a struct.
 - No boolean flag parameters that change behavior; use separate functions or an options struct.
 - Use an options struct for optional configuration; functional options only for public APIs with many options.
 - Never store `context.Context` in a struct.

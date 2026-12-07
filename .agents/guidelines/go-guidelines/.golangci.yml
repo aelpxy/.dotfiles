@@ -99,6 +99,8 @@ linters:
 
     revive:
       rules:
+        - name: argument-limit
+          arguments: [4]
         - name: blank-imports
         - name: context-as-argument
         - name: context-keys-type
