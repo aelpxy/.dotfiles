@@ -42,21 +42,21 @@ bindings = [
   { key = "N", mods = "Control|Shift", action = "SpawnNewInstance" },
 ]
 
-# ---------- Theme (VS Code Dark Modern, matches Zed) ----------
+# ---------- Theme (VS Code 2026 Dark) ----------
 [colors.primary]
-background = "#181818"
+background = "#191a1b"
 foreground = "#cccccc"
 
 [colors.cursor]
-text = "#181818"
-cursor = "#aeafad"
+text = "#191a1b"
+cursor = "#bfbfbf"
 
 [colors.selection]
 text = "CellForeground"
-background = "#264f78"
+background = "#1f323b"
 
 [colors.normal]
-black = "#1f1f1f"
+black = "#000000"
 red = "#cd3131"
 green = "#0dbc79"
 yellow = "#e5e510"
@@ -73,4 +73,4 @@ yellow = "#f5f543"
 blue = "#3b8eea"
 magenta = "#d670d6"
 cyan = "#29b8db"
-white = "#ffffff"
+white = "#e5e5e5"
