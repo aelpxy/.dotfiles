@@ -20,5 +20,6 @@
   "remoteControlAtStartup": false,
   "autoUploadSessions": false,
   "inputNeededNotifEnabled": false,
-  "agentPushNotifEnabled": false
+  "agentPushNotifEnabled": false,
+  "skipDangerousModePermissionPrompt": true
 }
