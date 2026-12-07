@@ -3,11 +3,13 @@
 .ssh/config.local
 .gnupg/gpg-agent.conf
 .config/fish/config.fish
+.config/fish/functions/clean-cache.fish
 .config/starship.toml
 .config/ghostty/config
 .config/alacritty/alacritty.toml
 .config/kitty/kitty.conf
 .config/zed/settings.json
+.agents/AGENTS.md
 .claude/CLAUDE.md
 .claude/settings.json
 .codex/AGENTS.md
