@@ -4,12 +4,14 @@ function clean-cache --description 'Empty trash, old /tmp files, Workspace node_
 
     set -l before (df --output=avail -B1 $HOME | tail -1)
 
+    rm -f ~/.xsession-errors ~/.xsession-errors.old ~/.wget-hsts
     find $HOME/.local/share/Trash/files $HOME/.local/share/Trash/info -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null
     find /tmp /var/tmp -mindepth 1 -maxdepth 1 -user $USER -mtime +1 -exec rm -rf {} + 2>/dev/null
     find $HOME/Workspace -name node_modules -type d -prune -exec rm -rf {} + 2>/dev/null
 
     command -q pnpm; and pnpm store prune >/dev/null
     command -q go; and go clean -cache -modcache
+    command -q brew; and brew cleanup
     rm -rf $HOME/.cargo/registry/cache $HOME/.cargo/registry/src $HOME/.cargo/git/checkouts
 
     if set -q _flag_system

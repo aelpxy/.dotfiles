@@ -3,7 +3,12 @@
 .ssh/config.local
 .gnupg/gpg-agent.conf
 .config/fish/config.fish
+.config/fish/conf.d/abbr.fish
 .config/fish/functions/clean-cache.fish
+.config/fish/functions/backup.fish
+.config/fish/functions/unlock.fish
+.config/fish/functions/killport.fish
+.config/fish/functions/ports.fish
 .config/starship.toml
 .config/ghostty/config
 .config/alacritty/alacritty.toml
