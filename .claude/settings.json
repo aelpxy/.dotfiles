@@ -21,5 +21,13 @@
   "autoUploadSessions": false,
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false,
-  "skipDangerousModePermissionPrompt": true
+  "skipDangerousModePermissionPrompt": true,
+  "permissions": {
+    "deny": [
+      "Read(**/*.env)"
+    ],
+    "additionalDirectories": [
+      "/home/aelpxy/Workspace"
+    ]
+  }
 }
