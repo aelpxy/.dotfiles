@@ -79,6 +79,7 @@ TypeScript 7, Node.js 24 LTS, ESM only, `pnpm`. Frontends are Vite + React with 
 - At most 4 params; group related ones in an object.
 - No boolean flag params that change behavior; use separate functions or a union option.
 - No `else` after `return`/`throw`/`continue`; no nested ternaries; no reassigning params.
+- Explicit conditions: no truthiness checks on strings, numbers or nullable objects; `switch` over a union covers every member.
 
 ## Errors
 
