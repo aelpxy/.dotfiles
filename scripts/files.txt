@@ -9,6 +9,7 @@
 .config/alacritty/alacritty.toml
 .config/kitty/kitty.conf
 .config/zed/settings.json
+.config/pnpm/config.yaml
 .agents/AGENTS.md
 .claude/CLAUDE.md
 .claude/settings.json
