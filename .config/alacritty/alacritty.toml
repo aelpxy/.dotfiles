@@ -5,11 +5,11 @@ live_config_reload = true
 # ---------- Window ----------
 [window]
 dimensions = { columns = 125, lines = 35 }
-padding = { x = 12, y = 10 }
+padding = { x = 14, y = 12 }
 dynamic_padding = true
 decorations = "Full"
-# opacity = 0.9
-# blur = true
+opacity = 0.88
+blur = true
 dynamic_title = true
 
 [scrolling]
@@ -17,7 +17,7 @@ history = 100000
 
 # ---------- Font ----------
 [font]
-size = 13.0
+size = 12.0
 normal = { family = "JetBrainsMono Nerd Font Mono", style = "Regular" }
 bold = { family = "JetBrainsMono Nerd Font Mono", style = "Bold" }
 italic = { family = "JetBrainsMono Nerd Font Mono", style = "Italic" }
@@ -42,35 +42,35 @@ bindings = [
   { key = "N", mods = "Control|Shift", action = "SpawnNewInstance" },
 ]
 
-# ---------- Theme (Ayu) ----------
+# ---------- Theme (VS Code Dark Modern, matches Zed) ----------
 [colors.primary]
-background = "#0b0e14"
-foreground = "#bfbdb6"
+background = "#181818"
+foreground = "#cccccc"
 
 [colors.cursor]
-text = "#0b0e14"
-cursor = "#e6b450"
+text = "#181818"
+cursor = "#aeafad"
 
 [colors.selection]
-text = "#0b0e14"
-background = "#409fff"
+text = "CellForeground"
+background = "#264f78"
 
 [colors.normal]
-black = "#11151c"
-red = "#ea6c73"
-green = "#7fd962"
-yellow = "#f9af4f"
-blue = "#53bdfa"
-magenta = "#cda1fa"
-cyan = "#90e1c6"
-white = "#c7c7c7"
+black = "#1f1f1f"
+red = "#cd3131"
+green = "#0dbc79"
+yellow = "#e5e510"
+blue = "#2472c8"
+magenta = "#bc3fbc"
+cyan = "#11a8cd"
+white = "#e5e5e5"
 
 [colors.bright]
-black = "#686868"
-red = "#f07178"
-green = "#aad94c"
-yellow = "#ffb454"
-blue = "#59c2ff"
-magenta = "#d2a6ff"
-cyan = "#95e6cb"
+black = "#666666"
+red = "#f14c4c"
+green = "#23d18b"
+yellow = "#f5f543"
+blue = "#3b8eea"
+magenta = "#d670d6"
+cyan = "#29b8db"
 white = "#ffffff"
