@@ -9,10 +9,10 @@ set -gx EDITOR nano
 set -gx VISUAL nano
 
 set -gx FZF_DEFAULT_OPTS "\
---color=fg:#bfbdb6,bg:-1,hl:#e6b450 \
---color=fg+:#ffffff,bg+:#1b2433,hl+:#ffb454,gutter:-1 \
---color=info:#59c2ff,prompt:#e6b450,pointer:#e6b450,marker:#aad94c \
---color=spinner:#95e6cb,header:#686868,border:#686868,query:#bfbdb6"
+--color=fg:#cccccc,bg:-1,hl:#3b8eea \
+--color=fg+:#ffffff,bg+:#264f78,hl+:#29b8db,gutter:-1 \
+--color=info:#3b8eea,prompt:#0078d4,pointer:#0078d4,marker:#23d18b \
+--color=spinner:#29b8db,header:#666666,border:#2b2b2b,query:#cccccc"
 
 set -gx GOPATH $HOME/.go
 if test (uname) = Darwin
