@@ -7,7 +7,7 @@ function clean-cache --description 'Empty trash, old /tmp files, Workspace node_
     rm -f ~/.xsession-errors ~/.xsession-errors.old ~/.wget-hsts
     find $HOME/.local/share/Trash/files $HOME/.local/share/Trash/info -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null
     find /tmp /var/tmp -mindepth 1 -maxdepth 1 -user $USER -mtime +1 -exec rm -rf {} + 2>/dev/null
-    find $HOME/Workspace -name node_modules -type d -prune -exec rm -rf {} + 2>/dev/null
+    find $HOME/Documents/Workspace -name node_modules -type d -prune -exec rm -rf {} + 2>/dev/null
 
     command -q pnpm; and pnpm store prune >/dev/null
     command -q go; and go clean -cache -modcache

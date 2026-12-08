@@ -43,7 +43,7 @@ if status is-interactive
     alias ...="cd ../.."
     alias ....="cd ../../.."
     alias .....="cd ../../../.."
-    alias work="cd ~/Workspace"
+    alias work="cd ~/Documents/Workspace"
 
     # Listing
     alias ls='lsd -al --color=auto'
