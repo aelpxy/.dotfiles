@@ -25,9 +25,6 @@
   "permissions": {
     "deny": [
       "Read(**/*.env)"
-    ],
-    "additionalDirectories": [
-      "/home/aelpxy/Documents/Workspace"
     ]
   },
   "env": {
