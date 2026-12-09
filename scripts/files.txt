@@ -21,6 +21,7 @@
 .claude/CLAUDE.md
 .claude/settings.json
 .codex/AGENTS.md
+.codex/config.toml
 .config/opencode/AGENTS.md
 .config/opencode/cli.json
 .agents/guidelines/go-guidelines/CLAUDE.md
