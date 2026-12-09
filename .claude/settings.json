@@ -29,5 +29,9 @@
     "additionalDirectories": [
       "/home/aelpxy/Documents/Workspace"
     ]
+  },
+  "env": {
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1"
   }
 }

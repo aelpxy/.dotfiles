@@ -1,2 +1,20 @@
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
+model_reasoning_effort = "medium"
+check_for_update_on_startup = false
+
+[analytics]
+enabled = false
+
+[otel]
+metrics_exporter = "none"
+trace_exporter = "none"
+
+[feedback]
+enabled = false
+
+[tui]
+notifications = false
+
+[shell_environment_policy]
+ignore_default_excludes = false
