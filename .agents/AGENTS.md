@@ -12,6 +12,7 @@
 * Avoid comments. When one is needed, keep it to one line that explains why.
 * Before working on Go, Rust or TypeScript, read and follow `~/.agents/guidelines/{go,rust,typescript}-guidelines/AGENTS.md`. The config files next to it are the defaults for new projects.
 * Before designing or changing an HTTP API, gRPC service, WebSocket, event or webhook, read and follow `~/.agents/guidelines/api-design-guidelines/AGENTS.md`.
+* Ask before creating backup files, like `.bak` copies before editing a config. Never create them silently.
 * Always use `pnpm`, never `npm` or others.
 * Ask before installing anything, including system packages, global tools, curl installers, editor extensions and project dependencies. Say what and why, then wait for a yes.
 
