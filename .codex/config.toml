@@ -1,7 +1,7 @@
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 model_reasoning_effort = "medium"
-check_for_update_on_startup = false
+check_for_update_on_startup = true
 
 [analytics]
 enabled = false
