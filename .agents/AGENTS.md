@@ -10,7 +10,7 @@
 * Make the smallest correct change. No unrelated refactors.
 * Prefer explicit, minimal, maintainable code over clever abstractions.
 * Avoid comments. When one is needed, keep it to one line that explains why.
-* Before working on Go, Rust or TypeScript, read and follow `~/.agents/guidelines/{go,rust,typescript}-guidelines/CLAUDE.md`. The config files next to it are the defaults for new projects.
+* Before working on Go, Rust or TypeScript, read and follow `~/.agents/guidelines/{go,rust,typescript}-guidelines/AGENTS.md`. The config files next to it are the defaults for new projects.
 * Always use `pnpm`, never `npm` or others.
 * Ask before installing anything, including system packages, global tools, curl installers, editor extensions and project dependencies. Say what and why, then wait for a yes.
 
