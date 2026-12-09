@@ -11,7 +11,11 @@ function clean-cache --description 'Empty trash, old /tmp files, Workspace node_
 
     command -q pnpm; and pnpm store prune >/dev/null
     command -q go; and go clean -cache -modcache
-    test (uname) = Darwin; and command -q brew; and brew cleanup
+    if test (uname) = Darwin; and command -q brew
+        brew autoremove
+        brew cleanup --prune=all -s
+        rm -rf (brew --cache)
+    end
     rm -rf $HOME/.cargo/registry/cache $HOME/.cargo/registry/src $HOME/.cargo/git/checkouts
 
     if set -q _flag_system
