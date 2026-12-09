@@ -31,6 +31,7 @@
 .codex/config.toml
 .config/opencode/AGENTS.md
 .config/opencode/cli.json
+.agents/guidelines/api-design-guidelines/AGENTS.md
 .agents/guidelines/go-guidelines/AGENTS.md
 .agents/guidelines/go-guidelines/.golangci.yml
 .agents/guidelines/rust-guidelines/AGENTS.md
