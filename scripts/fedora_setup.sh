@@ -19,6 +19,7 @@ fi
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
+BACKUP_DIR="/tmp/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 
 PACKAGES=(
   gcc make git gh openssh-clients gnupg2 lsof
@@ -53,7 +54,9 @@ copy() {
   if [ -L "$dest" ]; then
     rm "$dest"
   elif [ -e "$dest" ] && ! cmp -s "$src" "$dest"; then
-    mv "$dest" "$dest.bak"
+    mkdir -p "$BACKUP_DIR/$(dirname "${2:-$1}")"
+    mv "$dest" "$BACKUP_DIR/${2:-$1}"
+    echo "${YELLOW}!${RESET} backed up ~/${2:-$1} to $BACKUP_DIR"
   fi
   cp -P "$src" "$dest"
   echo "${GREEN}✓${RESET} copied ~/${2:-$1}"

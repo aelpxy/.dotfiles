@@ -70,7 +70,7 @@ done
 
 if command -v code >/dev/null; then
   list="$DOTFILES/vscode/extensions.txt"
-  installed="$(code --list-extensions </dev/null 2>/dev/null | tr -d '\r' | grep -E '^[A-Za-z0-9-]+\.[A-Za-z0-9.-]+$')"
+  installed="$(code --list-extensions </dev/null 2>/dev/null | tr -d '\r' | grep -E '^[A-Za-z0-9-]+\.[A-Za-z0-9.-]+$' || true)"
   installed="$(sort -u <<<"$installed")"
 
   if [ "$installed" = "$(cat "$list")" ]; then
