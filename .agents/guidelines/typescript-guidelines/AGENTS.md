@@ -1,6 +1,6 @@
 # TypeScript guidelines
 
-TypeScript 7, Node.js 24 LTS, ESM only, `pnpm`. Frontends are Vite + React with the React Compiler. These rules override common TypeScript and React conventions.
+TypeScript 7, Node.js 26 LTS, ESM only, `pnpm`. Frontends are Vite + React with the React Compiler. These rules override common TypeScript and React conventions.
 
 ## Principles
 

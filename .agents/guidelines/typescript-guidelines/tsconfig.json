@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "target": "es2024",
-    "lib": ["es2024", "esnext.disposable"],
+    "target": "es2025",
+    "lib": ["es2025", "esnext.disposable"],
     "module": "nodenext",
     "types": ["node"],
     "rootDir": "src",
