@@ -14,7 +14,6 @@ function clean-cache --description 'Empty trash, old /tmp files, Workspace node_
     if test (uname) = Darwin; and command -q brew
         brew autoremove
         brew cleanup --prune=all -s
-        rm -rf (brew --cache)
     end
     rm -rf $HOME/.cargo/registry/cache $HOME/.cargo/registry/src $HOME/.cargo/git/checkouts
 
