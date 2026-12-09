@@ -21,7 +21,7 @@ PACKAGES=(
   btop fastfetch jq wget2-wget zip unzip
 )
 
-GUI_PACKAGES=(ghostty helium-bin alacritty mpv code 1password)
+GUI_PACKAGES=(ghostty helium-bin mpv code 1password)
 
 FLATPAKS=(com.discordapp.Discord com.spotify.Client)
 

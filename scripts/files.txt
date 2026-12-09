@@ -13,8 +13,6 @@
 .config/fish/functions/sessions.fish
 .config/starship.toml
 .config/ghostty/config
-.config/alacritty/alacritty.toml
-.config/kitty/kitty.conf
 .config/zed/settings.json
 .config/pnpm/config.yaml
 .agents/AGENTS.md
