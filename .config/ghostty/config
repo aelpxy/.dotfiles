@@ -57,6 +57,7 @@ confirm-close-surface = true
 shell-integration = fish
 shell-integration-features = cursor,sudo,title,ssh-terminfo,ssh-env
 window-save-state = always
+macos-option-as-alt = true
 
 # ---------- Keybinds ----------
 keybind = ctrl+shift+t=new_tab
