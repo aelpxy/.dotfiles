@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  GREEN=$'\e[38;2;60;180;100m' YELLOW=$'\e[38;2;240;190;60m' RED=$'\e[38;2;220;80;80m' BLUE=$'\e[38;2;81;162;218m' BOLD=$'\e[1m' RESET=$'\e[0m'
+else
+  GREEN="" YELLOW="" RED="" BLUE="" BOLD="" RESET=""
+fi
+
 if [ "$(uname -s)" != "Linux" ] || [ ! -f /etc/fedora-release ]; then
-  echo "this script only runs on fedora" >&2
+  echo "${RED}✗${RESET} this script only runs on fedora" >&2
   exit 1
 fi
 
 if [ "$(id -u)" -eq 0 ]; then
-  echo "run this as your user, not root" >&2
+  echo "${RED}✗${RESET} run this as your user, not root" >&2
   exit 1
 fi
 
@@ -30,6 +36,11 @@ while IFS= read -r file; do
   FILES+=("$file")
 done < "$DOTFILES/scripts/files.txt"
 
+step() {
+  echo
+  echo "${BLUE}==>${RESET} ${BOLD}$1${RESET}"
+}
+
 has_gui() {
   [ "$(systemctl get-default)" = graphical.target ]
 }
@@ -45,44 +56,44 @@ copy() {
     mv "$dest" "$dest.bak"
   fi
   cp -P "$src" "$dest"
-  echo "copied ~/${2:-$1}"
+  echo "${GREEN}✓${RESET} copied ~/${2:-$1}"
 }
 
-read -rp "install bun? [y/N] " want_bun
+read -rp "${YELLOW}?${RESET} install bun? [y/N] " want_bun
 if has_gui; then
-  read -rp "install google chrome? [y/N] " want_chrome
-  read -rp "install ungoogled chromium? [y/N] " want_chromium
-  read -rp "install steam? [y/N] " want_steam
+  read -rp "${YELLOW}?${RESET} install google chrome? [y/N] " want_chrome
+  read -rp "${YELLOW}?${RESET} install ungoogled chromium? [y/N] " want_chromium
+  read -rp "${YELLOW}?${RESET} install steam? [y/N] " want_steam
 fi
 
 sudo -v
 # keep sudo alive so long installs don't stop for the password again
 while kill -0 "$$" 2>/dev/null; do sudo -n true; sleep 60; done 2>/dev/null &
 
-echo "==> packages"
+step "packages"
 sudo dnf upgrade -y --refresh
 # even node majors are lts, so the highest even one is the newest lts
 node_lts="$(dnf repoquery -q --qf '%{name}\n' 'nodejs[0-9][0-9]' | grep -E '^nodejs[0-9]*[02468]$' | sort -V | tail -n1)"
 sudo dnf install -y "$node_lts" "$node_lts-bin" "${PACKAGES[@]}"
 
-echo "==> starship"
+step "starship"
 sudo dnf install -y dnf5-plugins
 sudo dnf copr enable -y atim/starship
 sudo dnf install -y starship
 
 if [ ! -x ~/.cargo/bin/rustc ]; then
-  echo "==> rust"
+  step "rust"
   rustup-init -y --no-modify-path
 fi
 
 if [ "$want_bun" = "y" ] && ! command -v bun >/dev/null; then
-  echo "==> bun"
+  step "bun"
   # a non fish/zsh/bash shell stops the installer from editing shell configs
   curl -fsSL https://bun.sh/install | SHELL=/bin/sh bash
 fi
 
 if has_gui; then
-  echo "==> gui apps"
+  step "gui apps"
   sudo dnf install -y flatpak
   sudo dnf copr enable -y scottames/ghostty
   sudo dnf copr enable -y imput/helium
@@ -140,7 +151,7 @@ EOF
   sudo flatpak install -y --noninteractive flathub "${FLATPAKS[@]}"
 fi
 
-echo "==> pnpm"
+step "pnpm"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
 if [ ! -x "$PNPM_HOME/bin/pnpm" ]; then
@@ -149,7 +160,7 @@ else
   pnpm self-update
 fi
 
-echo "==> ai tools"
+step "ai tools"
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v claude >/dev/null; then
   curl -fsSL https://claude.ai/install.sh | bash
@@ -161,14 +172,14 @@ if [ ! -x ~/.opencode/bin/opencode ]; then
   curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
 fi
 
-echo "==> dotfiles"
+step "dotfiles"
 mkdir -p ~/.ssh ~/.gnupg
 chmod 700 ~/.ssh ~/.gnupg
 for file in "${FILES[@]}"; do
   copy "$file"
 done
 
-echo "==> vscode"
+step "vscode"
 if has_gui; then
   copy vscode/settings.json .config/Code/User/settings.json
 fi
@@ -176,12 +187,13 @@ if command -v code >/dev/null; then
   "$DOTFILES/vscode/install.sh"
 fi
 
-echo "==> ssh agent"
+step "ssh agent"
 systemctl --user enable --now ssh-agent.socket
 
-echo "==> shell"
+step "shell"
 if [ "$SHELL" != "$(command -v fish)" ]; then
   chsh -s "$(command -v fish)"
 fi
 
-echo "done, log out and back in to start using fish"
+echo
+echo "${GREEN}✓${RESET} ${BOLD}done${RESET}, log out and back in to start using fish"

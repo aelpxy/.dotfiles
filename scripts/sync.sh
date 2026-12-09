@@ -3,6 +3,12 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")/.." && pwd)"
 
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  GREEN=$'\e[38;2;60;180;100m' YELLOW=$'\e[38;2;240;190;60m' BOLD=$'\e[1m' DIM=$'\e[2m' RESET=$'\e[0m' DIFF_COLOR=always
+else
+  GREEN="" YELLOW="" BOLD="" DIM="" RESET="" DIFF_COLOR=never
+fi
+
 FILES=()
 while IFS= read -r file; do
   FILES+=("$file")
@@ -35,29 +41,29 @@ for file in "${FILES[@]}"; do
   device="$(local_path "$file")"
 
   if [ ! -e "$device" ]; then
-    read -rp "$file is missing on this device, copy it from the repo? [y/N] " answer
+    read -rp "${YELLOW}?${RESET} ${BOLD}$file${RESET} is missing on this device, copy it from the repo? [y/N] " answer
     if [ "$answer" = "y" ]; then
       copy "$repo" "$device"
-      echo "copied $file to device"
+      echo "${GREEN}✓${RESET} copied $file to device"
     fi
     continue
   fi
 
   if cmp -s "$repo" "$device"; then
-    echo "in sync $file"
+    echo "${GREEN}✓${RESET} ${DIM}$file${RESET}"
     continue
   fi
 
   echo
-  echo "conflict in $file"
-  diff -u --label "repo/$file" --label "device/$file" "$repo" "$device" || true
+  echo "${YELLOW}!${RESET} ${BOLD}conflict in $file${RESET}"
+  diff -u --color="$DIFF_COLOR" --label "repo/$file" --label "device/$file" "$repo" "$device" || true
 
   while true; do
-    read -rp "keep [r]epo, [d]evice or [s]kip? " answer
+    read -rp "  keep ${BOLD}[r]${RESET}epo, ${BOLD}[d]${RESET}evice or ${BOLD}[s]${RESET}kip? " answer
     case "$answer" in
-      r) copy "$repo" "$device"; echo "device updated from repo"; break ;;
-      d) cp "$device" "$(realpath "$repo")"; echo "repo updated from device"; break ;;
-      s) echo "skipped"; break ;;
+      r) copy "$repo" "$device"; echo "${GREEN}✓${RESET} device updated from repo"; break ;;
+      d) cp "$device" "$(realpath "$repo")"; echo "${GREEN}✓${RESET} repo updated from device"; break ;;
+      s) echo "${DIM}- skipped${RESET}"; break ;;
     esac
   done
 done
@@ -68,15 +74,15 @@ if command -v code >/dev/null; then
   installed="$(sort -u <<<"$installed")"
 
   if [ "$installed" = "$(cat "$list")" ]; then
-    echo "in sync vscode/extensions.txt"
+    echo "${GREEN}✓${RESET} ${DIM}vscode/extensions.txt${RESET}"
   else
     echo
-    echo "vscode extensions changed"
-    diff -u --label "repo/vscode/extensions.txt" --label "device/extensions" "$list" - <<<"$installed" || true
-    read -rp "update extensions.txt from device? [y/N] " answer
+    echo "${YELLOW}!${RESET} ${BOLD}vscode extensions changed${RESET}"
+    diff -u --color="$DIFF_COLOR" --label "repo/vscode/extensions.txt" --label "device/extensions" "$list" - <<<"$installed" || true
+    read -rp "  update extensions.txt from device? [y/N] " answer
     if [ "$answer" = "y" ]; then
       echo "$installed" > "$list"
-      echo "repo updated from device"
+      echo "${GREEN}✓${RESET} repo updated from device"
     fi
   fi
 fi

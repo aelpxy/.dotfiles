@@ -1,19 +1,25 @@
 #!/usr/bin/env bash
 
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  GREEN=$'\e[38;2;60;180;100m' YELLOW=$'\e[38;2;240;190;60m' RED=$'\e[38;2;220;80;80m' BLUE=$'\e[38;2;81;162;218m' BOLD=$'\e[1m' RESET=$'\e[0m'
+else
+  GREEN="" YELLOW="" RED="" BLUE="" BOLD="" RESET=""
+fi
+
 if [ "$(uname -s)" != "Linux" ]; then
-  echo "this script only runs on linux" >&2
+  echo "${RED}✗${RESET} this script only runs on linux" >&2
   exit 1
 fi
 
 if [ "$(id -u)" -eq 0 ]; then
-  echo "run this as your user, not root" >&2
+  echo "${RED}✗${RESET} run this as your user, not root" >&2
   exit 1
 fi
 
 set -euo pipefail
 
 die() {
-  echo "$1" >&2
+  echo "${RED}✗${RESET} $1" >&2
   exit 1
 }
 
@@ -25,7 +31,7 @@ restore_fstab() {
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
 echo
 
-read -rp "partition to mount (e.g. sdb1, nvme1n1p1): " name
+read -rp "${YELLOW}?${RESET} partition to mount (e.g. sdb1, nvme1n1p1): " name
 device="/dev/$name"
 [ -b "$device" ] || die "$device is not a block device"
 
@@ -39,7 +45,7 @@ label="$(lsblk -no LABEL "$device")"
 
 default="/mnt/${label:-$name}"
 default="${default// /-}"
-read -rp "mount point [$default]: " target
+read -rp "${YELLOW}?${RESET} mount point [$default]: " target
 target="${target:-$default}"
 [[ "$target" != *" "* ]] || die "mount point can't contain spaces"
 
@@ -65,9 +71,9 @@ esac
 
 entry="UUID=$uuid $target $fstype $options 0 $pass"
 echo
-echo "adding to /etc/fstab:"
-echo "  $entry"
-read -rp "continue? [y/N] " answer
+echo "${BOLD}adding to /etc/fstab:${RESET}"
+echo "  ${BLUE}$entry${RESET}"
+read -rp "${YELLOW}?${RESET} continue? [y/N] " answer
 [ "$answer" = "y" ] || die "cancelled"
 
 sudo cp /etc/fstab /etc/fstab.bak
@@ -81,10 +87,10 @@ if ! sudo mount "$target"; then
 fi
 
 if [ "$(stat -c %U "$target")" = "root" ]; then
-  read -rp "make $target owned by $USER? [y/N] " answer
+  read -rp "${YELLOW}?${RESET} make $target owned by $USER? [y/N] " answer
   if [ "$answer" = "y" ]; then
     sudo chown "$USER:$(id -gn)" "$target"
   fi
 fi
 
-echo "mounted $device at $target, it will mount on every boot"
+echo "${GREEN}✓${RESET} mounted ${BOLD}$device${RESET} at ${BOLD}$target${RESET}, it will mount on every boot"
