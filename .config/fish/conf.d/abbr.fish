@@ -18,3 +18,12 @@ abbr -a jc journalctl -xeu
 
 abbr -a dnfi sudo dnf install
 abbr -a dnfu sudo dnf upgrade --refresh
+
+function __abbr_last_command
+    echo $history[1]
+end
+function __abbr_last_arg
+    echo (string split ' ' -- $history[1])[-1]
+end
+abbr -a !! --position anywhere --function __abbr_last_command
+abbr -a '!$' --position anywhere --function __abbr_last_arg

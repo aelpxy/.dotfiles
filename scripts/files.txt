@@ -11,6 +11,14 @@
 .config/fish/functions/killport.fish
 .config/fish/functions/ports.fish
 .config/fish/functions/sessions.fish
+.config/fish/functions/rgf.fish
+.config/fish/functions/gco.fish
+.config/fish/functions/p.fish
+.config/fish/functions/mkcd.fish
+.config/fish/functions/tmp.fish
+.config/fish/functions/fkill.fish
+.config/fish/functions/extract.fish
+.config/fish/functions/fish_should_add_to_history.fish
 .config/starship.toml
 .config/ghostty/config
 .config/zed/settings.json
